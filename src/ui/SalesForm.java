@@ -138,19 +138,17 @@ public class SalesForm extends JFrame {
         }
 
         try (Connection con = DBConnection.getConnection()) {
-            // 1. Stock መቀነስ
+            // 1. Stock 
             PreparedStatement up = con.prepareStatement("UPDATE products SET quantity = quantity - ? WHERE name = ?");
             up.setInt(1, qty); up.setString(2, prod);
             up.executeUpdate();
 
-            // 2. ሽያጭ መመዝገብ
             PreparedStatement sp = con.prepareStatement("INSERT INTO sales(product_name, customer_name, quantity_sold, total_price, sold_by) VALUES(?,?,?,?,?)");
             sp.setString(1, prod); sp.setString(2, cust); sp.setInt(3, qty);
             sp.setDouble(4, qty * unitPrice); sp.setString(5, currentUser);
             sp.executeUpdate();
 
-            // ⭐ 3. LOW STOCK NOTIFICATION (አንቺ የጠየቅሽው ክፍል)
-            // ሽያጩ ካለቀ በኋላ የቀረውን እቃ ብዛት ከ min_stock ጋር ያወዳድራል
+            // ⭐ 3. LOW STOCK NOTIFICATION 
             PreparedStatement checkPs = con.prepareStatement("SELECT quantity, min_stock FROM products WHERE name = ?");
             checkPs.setString(1, prod);
             ResultSet rs = checkPs.executeQuery();

@@ -40,13 +40,12 @@ public class ReportForm extends JFrame {
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 5));
         actionPanel.setBackground(cardBg);
 
-        // ⭐ አዲሱ ሪፍሬሽ ስታይል (ከሌሎቹ ተለይቶ)
-        JButton refreshBtn = new JButton("↻"); // ክብ ፍላጻ ምልክት
+        JButton refreshBtn = new JButton("↻"); 
         refreshBtn.setToolTipText("Refresh Data");
         refreshBtn.setFont(new Font("Segoe UI", Font.BOLD, 22));
         refreshBtn.setForeground(accentColor);
         refreshBtn.setBackground(cardBg);
-        refreshBtn.setBorder(null); // ቦርደር የሌለው ዘመናዊ መልክ
+        refreshBtn.setBorder(null); 
         refreshBtn.setFocusPainted(false);
         refreshBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
@@ -54,7 +53,7 @@ public class ReportForm extends JFrame {
         JButton printBtn = createActionBtn("Print Report", accentColor, Color.BLACK);
 
         actionPanel.add(refreshBtn);
-        actionPanel.add(new JSeparator(JSeparator.VERTICAL)); // መስመር መለያ
+        actionPanel.add(new JSeparator(JSeparator.VERTICAL));
         actionPanel.add(exportBtn);
         actionPanel.add(printBtn);
 
@@ -64,7 +63,7 @@ public class ReportForm extends JFrame {
         // --- 2. REPORT AREA ---
         reportArea = new JTextArea();
         reportArea.setEditable(false);
-        reportArea.setBackground(new Color(15, 15, 25)); // ይበልጥ ጥቁር የሆነ ዳራ
+        reportArea.setBackground(new Color(15, 15, 25));
         reportArea.setForeground(new Color(200, 200, 200));
         reportArea.setFont(new Font("Monospaced", Font.PLAIN, 14)); 
         reportArea.setMargin(new Insets(40, 40, 40, 40));
@@ -75,11 +74,8 @@ public class ReportForm extends JFrame {
 
         // --- 3. ACTIONS ---
         loadReport();
-
-        // Refresh ስራ (ሲነካ ጽሁፉ ይሽከረከራል)
         refreshBtn.addActionListener(e -> {
             loadReport();
-            // ለተጠቃሚው እንዲታወቅ ትንሽ animation (Optional)
             refreshBtn.setForeground(Color.WHITE);
             Timer timer = new Timer(500, ev -> refreshBtn.setForeground(accentColor));
             timer.setRepeats(false);

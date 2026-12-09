@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 28, 2026 at 04:18 AM
+-- Generation Time: May 24, 2026 at 09:53 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -74,10 +74,10 @@ INSERT INTO `products` (`id`, `name`, `category`, `quantity`, `price`, `min_stoc
 (6, 'pc', NULL, 0, 1, 5),
 (7, 'lap', NULL, 12, 222, 5),
 (9, 'fgfhhg', NULL, 2232, 56, 5),
-(10, 'wqefwdasf', NULL, 8, 23, 5),
+(10, 'wqefwdasf', NULL, 6, 23, 5),
 (11, 'qw', NULL, 4, 2333, 5),
-(12, 'mobile', NULL, 123321, 120000, 78),
-(13, 'iphone', NULL, 1200000, 200000, 67);
+(12, 'mobile', NULL, 122210, 120000, 78),
+(13, 'iphone', NULL, 1197000, 200000, 67);
 
 -- --------------------------------------------------------
 
@@ -109,7 +109,10 @@ INSERT INTO `sales` (`id`, `product_name`, `customer_name`, `quantity_sold`, `to
 (7, 'laptop', 'aaa', 11, 134442, 'beta', '2026-04-26 18:24:09'),
 (8, 'fgfhhg', 'safsdf', 1, 56, 'beta', '2026-04-26 20:11:58'),
 (9, 'ssss', 'safsdf', 12, 2664, 'bbb', '2026-04-27 23:23:03'),
-(10, 'mobile', 'aaa', 12, 1440000, 'bbb', '2026-04-28 01:13:46');
+(10, 'mobile', 'aaa', 12, 1440000, 'bbb', '2026-04-28 01:13:46'),
+(11, 'wqefwdasf', 'aaa', 2, 46, 'beta', '2026-05-01 17:44:27'),
+(12, 'iphone', 'aaa', 3000, 600000000, 'beta', '2026-05-22 17:02:31'),
+(13, 'mobile', 'aaa', 1111, 133320000, 'bbb', '2026-05-22 17:32:58');
 
 -- --------------------------------------------------------
 
@@ -211,7 +214,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `suppliers`

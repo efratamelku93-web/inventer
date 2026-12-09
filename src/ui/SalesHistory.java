@@ -18,7 +18,7 @@ public class SalesHistory extends JFrame {
         this.currentUser = user;
 
         setTitle("STOCK PRO | SALES TRANSACTION RECORDS");
-        setSize(1200, 750); // ቁመቱን በትንሹ ቀንሰነዋል (ከ800 ወደ 750)
+        setSize(1200, 750); 
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         
@@ -72,7 +72,6 @@ public class SalesHistory extends JFrame {
         footer.add(backBtn, BorderLayout.EAST);
         mainContent.add(footer, BorderLayout.SOUTH);
 
-        // ⭐ መላውን ገጽ በ Scroll Pane ውስጥ መክተት (ስክሪኑ ካነሰ እንዲሸበለል)
         JScrollPane mainScroll = new JScrollPane(mainContent);
         mainScroll.setBorder(null);
         mainScroll.getVerticalScrollBar().setUnitIncrement(16);

@@ -28,7 +28,7 @@ public class LoginForm extends JFrame {
         add(mainPanel);
 
         // --- TOP BRANDING SECTION ---
-        JLabel iconLabel = new JLabel("🔒", SwingConstants.CENTER); // ቁልፍ አይኮን
+        JLabel iconLabel = new JLabel("🔒", SwingConstants.CENTER); 
         iconLabel.setFont(new Font("Segoe UI", Font.PLAIN, 70));
         iconLabel.setForeground(Style.ACCENT);
         iconLabel.setBounds(0, 40, 450, 80);
@@ -104,7 +104,6 @@ public class LoginForm extends JFrame {
         // --- ACTIONS & LOGIC ---
         loginBtn.addActionListener(e -> loginUser());
 
-        // ENTER ቁልፍ ሲጫን LOGIN እንዲያደርግ
         KeyAdapter enterKey = new KeyAdapter() {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) loginUser();
@@ -143,7 +142,6 @@ public class LoginForm extends JFrame {
             return;
         }
 
-        // ⭐ ፓስወርዱን Hash አድርጎ ከዳታቤዝ ጋር ማነጻጸር
         String hashedInput = PasswordUtil.hashPassword(passRaw);
 
         try {
@@ -159,7 +157,6 @@ public class LoginForm extends JFrame {
                 String role = rs.getString("role");
                 String user = rs.getString("username");
 
-                // ⭐ ሚናን ለይቶ ወደ ትክክለኛው ዳሽቦርድ መላክ
                 if (role.equalsIgnoreCase("admin")) {
                     new AdminDashboard(user);
                 } else {

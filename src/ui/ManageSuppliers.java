@@ -6,7 +6,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.sql.*;
-import java.util.regex.Pattern; // ለስልክ ቁጥር ምርመራ የሚያስፈልግ
+import java.util.regex.Pattern;
 
 public class ManageSuppliers extends JFrame {
     JTextField compF, contF, phoneF, idF;
@@ -120,9 +120,8 @@ public class ManageSuppliers extends JFrame {
         return b;
     }
 
-    // ⭐ ዳታው ትክክል መሆኑን መመርመሪያ (Validation)
     private boolean isPhoneValid(String phone) {
-        // Regex: በ 07 ወይም 09 ይጀምር፣ ከዚያ 8 ቁጥሮች ይከተሉ (ጠቅላላ 10)
+    
         String phoneRegex = "^(07|09)\\d{8}$";
         return Pattern.matches(phoneRegex, phone);
     }
@@ -137,7 +136,6 @@ public class ManageSuppliers extends JFrame {
             return;
         }
 
-        // ⭐ የስልክ ቁጥር ምርመራ እዚህ ጋር ይካሄዳል
         if (!isPhoneValid(phone)) {
             JOptionPane.showMessageDialog(this, 
                 "Invalid Phone Number!\nMust start with 07 or 09 and be exactly 10 digits long.", 

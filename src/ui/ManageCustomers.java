@@ -1,8 +1,3 @@
-/**
- * Project: STOCK PRO - Enterprise Inventory System
- * Module: Customer Management (with Email & Phone Validation)
- * Author: Beta
- */
 
 package ui;
 
@@ -21,8 +16,6 @@ public class ManageCustomers extends JFrame {
     JTable table;
     DefaultTableModel model;
     String currentRole, currentUser;
-
-    // 🎨 UI Colors
     Color zebraColor = new Color(25, 25, 45);
     Color highlightColor = new Color(36, 198, 220);
 
@@ -96,7 +89,7 @@ public class ManageCustomers extends JFrame {
         
         mainContent.add(form, BorderLayout.WEST);
 
-        // --- 4. CENTER: DATA TABLE ---
+    
         model = new DefaultTableModel(new String[]{"ID", "Name", "Phone", "Email"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) { return false; }
@@ -109,7 +102,6 @@ public class ManageCustomers extends JFrame {
         tableScroll.getViewport().setBackground(Style.BG_DARK);
         mainContent.add(tableScroll, BorderLayout.CENTER);
 
-        // መላውን ገጽ Scroll እንዲሆን ማድረግ
         JScrollPane mainScroll = new JScrollPane(mainContent);
         mainScroll.setBorder(null);
         add(mainScroll);
@@ -203,34 +195,28 @@ public class ManageCustomers extends JFrame {
         return b;
     }
 
-    // ⭐ የተቀየረው የ Save ሜተድ (ከኢሜይል ማረጋገጫ ጋር)
     private void saveCustomer() {
         String name = nameF.getText().trim();
         String phone = phoneF.getText().trim();
         String email = emailF.getText().trim();
 
-        // 1. የስም ምርመራ
         if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please enter customer name!", "Input Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // 2. የስልክ ቁጥር ምርመራ (09/07 እና 10 አሃዝ)
         if(!Pattern.matches("^(09|07)\\d{8}$", phone)) {
             JOptionPane.showMessageDialog(this, "Invalid Phone! Must be 10 digits starting with 09 or 07.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // ⭐ 3. የኢሜይል ምርመራ (Regex Validation)
-        // ይህ ሎጂክ ኢሜይሉ የግድ @ እና . መያዙን ያረጋግጣል
         String emailRegex = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$";
         if (!Pattern.matches(emailRegex, email)) {
             JOptionPane.showMessageDialog(this, "Invalid Email Address!\nExample: customer@gmail.com", "Validation Error", JOptionPane.ERROR_MESSAGE);
-            emailF.requestFocus(); // ሳጥኑ ላይ እንዲመለስ
+            emailF.requestFocus();
             return;
         }
 
-        // 4. ወደ ዳታቤዝ ማስገባት
         try (Connection con = DBConnection.getConnection()) {
             PreparedStatement ps = con.prepareStatement("INSERT INTO customers(name, phone, email) VALUES(?,?,?)");
             ps.setString(1, name);
@@ -240,7 +226,6 @@ public class ManageCustomers extends JFrame {
             
             JOptionPane.showMessageDialog(this, "Customer Registered Successfully!");
             loadCustomers();
-            // ሳጥኖቹን ባዶ ማድረግ
             nameF.setText(""); phoneF.setText(""); emailF.setText("");
         } catch (Exception e) { e.printStackTrace(); }
     }

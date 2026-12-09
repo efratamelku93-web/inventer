@@ -2,7 +2,7 @@ package ui;
 
 import db.DBConnection;
 import util.Style;
-import util.PasswordUtil; // ⭐ አዲሱ import
+import util.PasswordUtil; 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -140,7 +140,7 @@ public class RegisterForm extends JFrame {
                 return;
             }
 
-            // ⭐ ፓስወርዱን Hash የማድረጊያ መስመር (Security Upgrade)
+           
             String hashedPassword = PasswordUtil.hashPassword(pass);
 
             String sql = "INSERT INTO users(username, email, password, role) VALUES(?,?,?,?)";
@@ -148,7 +148,7 @@ public class RegisterForm extends JFrame {
 
             ps.setString(1, user);
             ps.setString(2, email);
-            ps.setString(3, hashedPassword); // አሁን የሚገባው የማይነበበው ኮድ ነው
+            ps.setString(3, hashedPassword); 
             ps.setString(4, "user");
 
             ps.executeUpdate();

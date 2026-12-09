@@ -10,12 +10,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.io.File;
 
-/**
- * STOCK PRO - Enterprise Inventory System
- * Module: Administrator Dashboard (Master Controller)
- * Author: Beta
- */
-
 public class AdminDashboard extends JFrame {
     String username;
     JLabel totalProdLbl, lowStockLbl, totalValueLbl, revenueLbl, timeLbl, topItemLbl;
@@ -52,19 +46,18 @@ public class AdminDashboard extends JFrame {
         sidebar.add(createNavButton("Customers", "/icons/customers.png", e -> { new ManageCustomers("admin", username); dispose(); }));
         sidebar.add(createNavButton("Suppliers", "/icons/customers.png", e -> { new ManageSuppliers("admin", username); dispose(); }));
         sidebar.add(createNavButton("Sales Analytics", "/icons/report.png", e -> { new SalesHistory("admin", username); dispose(); }));
-        
-        // ⭐ አዲሱ About አዝራር
+    
         sidebar.add(createNavButton("About System", "/icons/report.png", e -> showAboutDialog()));
         
         sidebar.add(Box.createVerticalStrut(20)); // Spacing
 sidebar.add(createNavButton("Visual Stock Chart", "/icons/report.png", e -> {
-    new ChartForm(); // ግራፉን ይከፍታል
+    new ChartForm(); 
 }));
     sidebar.add(createNavButton("Logout System", "/icons/logout.png", e -> {
     UIManager.put("OptionPane.messageForeground", Color.WHITE);
     UIManager.put("OptionPane.background", Style.SIDEBAR_BG);
     UIManager.put("Panel.background", Style.SIDEBAR_BG);
-    UIManager.put("Button.background", Color.WHITE); // አዝራሮቹ እንዲታዩ
+    UIManager.put("Button.background", Color.WHITE); 
 
     int confirm = JOptionPane.showConfirmDialog(
         this, 
@@ -191,14 +184,13 @@ sidebar.add(createNavButton("Visual Stock Chart", "/icons/report.png", e -> {
         setVisible(true);
     }
 
-    // ⭐ አዲሱ About Dialog ሜተድ
     private void showAboutDialog() {
         String aboutText = "<html><body style='width: 280px; padding: 10px; color: white;'>"
                 + "<h2 style='color: #4ecca3;'>STOCK PRO v2.0</h2>"
                 + "<p>Advanced Enterprise Inventory & Sales Management System.</p>"
                // + "<br><b>Developer:</b> <br>"
                 + "<b>Technology:</b> Java Swing, MySQL, SHA-256<br><br>"
-                + "<hr><p style='font-size: 9px;'>© 2024 STOCK PRO. All Rights Reserved.</p>"
+                + "<hr><p style='font-size: 9px;'>© 2026 STOCK PRO. All Rights Reserved.</p>"
                 + "</body></html>";
         
         UIManager.put("OptionPane.background", Style.SIDEBAR_BG);

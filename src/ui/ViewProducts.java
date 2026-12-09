@@ -1,8 +1,3 @@
-/**
- * Project: STOCK PRO - Enterprise Inventory System
- * Module: Inventory Tracker (Scrollable & Responsive)
- * Author: Beta
- */
 
 package ui;
 
@@ -22,7 +17,7 @@ public class ViewProducts extends JFrame {
     DefaultTableModel model;
     String currentRole, currentUser;
 
-    // 🔵 የ Blue-Black ጭብጥ ከለሮች
+    //Blue-Black 
     Color alertBlueBlack = new Color(20, 30, 48); 
     Color highlightBlue = new Color(36, 198, 220);
     Color zebraColor = new Color(25, 25, 45);
@@ -32,7 +27,7 @@ public class ViewProducts extends JFrame {
         this.currentUser = username;
 
         setTitle("STOCK PRO | INVENTORY TRACKER - [" + role.toUpperCase() + "]");
-        setSize(1200, 750); // ቁመቱን በትንሹ ቀንሰነዋል
+        setSize(1200, 750);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         
@@ -76,7 +71,6 @@ public class ViewProducts extends JFrame {
         applyTableStyling();
         
         JScrollPane tableScroll = new JScrollPane(table);
-        // ⭐ የሠንጠረዡን ቁመት በመገደብ አዝራሮቹ እንዲወጡ እናደርጋለን
         tableScroll.setPreferredSize(new Dimension(1000, 400)); 
         tableScroll.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
         tableScroll.getViewport().setBackground(Style.BG_DARK);
@@ -116,10 +110,10 @@ public class ViewProducts extends JFrame {
         controlPanel.add(buttons);
         mainContent.add(controlPanel, BorderLayout.SOUTH);
 
-        // ⭐ 5. መላውን ገጽ SCROLLABLE ማድረግ (ይህ ነው መፍትሄው)
+        // SCROLLABLE
         JScrollPane mainScroll = new JScrollPane(mainContent);
         mainScroll.setBorder(null);
-        mainScroll.getVerticalScrollBar().setUnitIncrement(16); // ፍጥነቱን ለመጨመር
+        mainScroll.getVerticalScrollBar().setUnitIncrement(16);
         add(mainScroll);
 
         // --- ACTIONS ---

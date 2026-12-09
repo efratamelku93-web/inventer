@@ -1,8 +1,3 @@
-/**
- * Project: STOCK PRO - Enterprise Inventory System
- * Module: Staff Elite Portal (Compact, Responsive & Visual)
- * Author: Beta
- */
 
 package ui;
 
@@ -51,14 +46,14 @@ public class UserDashboard extends JFrame {
         sidebar.add(createNavButton("Process New Sale", "/icons/add.png", e -> { new SalesForm("user", username); dispose(); }));
         sidebar.add(createNavButton("Inventory Check", "/icons/view.png", e -> { new ViewProducts("user", username); dispose(); }));
         
-        // ⭐ አዲሱ የግራፍ አዝራር (Visual Analytics)
+        //Visual Analytics
         sidebar.add(createNavButton("Visual Analytics", "/icons/report.png", e -> { new ChartForm(); }));
         
         sidebar.add(createNavButton("Customer Database", "/icons/customers.png", e -> { new ManageCustomers("user", username); dispose(); }));
         sidebar.add(createNavButton("My Sales History", "/icons/report.png", e -> { new SalesHistory("user", username); dispose(); }));
         sidebar.add(createNavButton("Account Settings", "/icons/settings.png", e -> new SettingsForm(username)));
         
-        sidebar.add(Box.createVerticalStrut(100)); // ክፍተት
+        sidebar.add(Box.createVerticalStrut(100)); 
 
         JButton logoutBtn = createNavButton("Logout System", "/icons/logout.png", e -> {
             UIManager.put("OptionPane.messageForeground", Color.WHITE);

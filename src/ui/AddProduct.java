@@ -1,9 +1,3 @@
-/**
- * Project: STOCK PRO - Enterprise Inventory System
- * Module: New Product Entry (with Data Validation)
- * Security: Administrator Access Only
- * Author: Beta
- */
 
 package ui;
 
@@ -16,19 +10,15 @@ import java.sql.*;
 public class AddProduct extends JFrame {
     JTextField nameField, qtyField, priceField, minStockField;
     String currentRole, currentUser;
-
     public AddProduct(String role, String username) {
         this.currentRole = role;
         this.currentUser = username;
-
         setTitle("STOCK PRO | NEW PRODUCT ENTRY - [" + username.toUpperCase() + "]");
         setSize(550, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         getContentPane().setBackground(Style.BG_DARK);
         setLayout(new BorderLayout());
-
-        // --- 1. HEADER AREA ---
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(new Color(22, 22, 38));
         headerPanel.setPreferredSize(new Dimension(550, 100));
@@ -37,9 +27,7 @@ public class AddProduct extends JFrame {
         headerTitle.setFont(Style.TITLE_FONT);
         headerTitle.setForeground(Style.ACCENT);
         headerPanel.add(headerTitle, BorderLayout.CENTER);
-        add(headerPanel, BorderLayout.NORTH);
-
-        // --- 2. CENTER CONTENT (The Entry Card) ---
+        add(headerPanel, BorderLayout.NORTH); 
         JPanel cardContainer = new JPanel(null);
         cardContainer.setBackground(Style.BG_DARK);
         

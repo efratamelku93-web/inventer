@@ -128,7 +128,6 @@ public class SettingsForm extends JFrame {
         }
 
         try (Connection con = DBConnection.getConnection()) {
-            // 1. የድሮውን ፓስወርድ Hash አድርጎ መመርመር
             String hashedCurrent = PasswordUtil.hashPassword(current);
             String checkSql = "SELECT * FROM users WHERE username=? AND password=?";
             PreparedStatement psCheck = con.prepareStatement(checkSql);
@@ -140,8 +139,6 @@ public class SettingsForm extends JFrame {
                 JOptionPane.showMessageDialog(this, "Current password is incorrect!", "Security Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-
-            // 2. አዲሱን ፓስወርድ Hash አድርጎ መመዝገብ
             String hashedNext = PasswordUtil.hashPassword(next);
             String updateSql = "UPDATE users SET password=? WHERE username=?";
             PreparedStatement psUpdate = con.prepareStatement(updateSql);

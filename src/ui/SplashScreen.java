@@ -31,10 +31,9 @@ public class SplashScreen extends JWindow {
         setLocationRelativeTo(null);
         setVisible(true);
 
-        // ለ 3 ሰከንድ እንዲቆይ ማድረግ
         try {
             for (int i = 0; i <= 100; i++) {
-                Thread.sleep(30); // ፍጥነቱ
+                Thread.sleep(30); 
                 progressBar.setValue(i);
             }
         } catch (Exception e) {}

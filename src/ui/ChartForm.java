@@ -1,8 +1,3 @@
-/**
- * Project: STOCK PRO - Enterprise Inventory System
- * Module: Visual Analytics (Stock Level Chart)
- * Library: JFreeChart Integration
- */
 
 package ui;
 
@@ -61,7 +56,7 @@ public class ChartForm extends JFrame {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
         try (Connection con = DBConnection.getConnection()) {
-            // ዳታቤዝ ውስጥ ያሉትን እቃዎችና ብዛታቸውን ማምጣት
+       
             String sql = "SELECT name, quantity FROM products ORDER BY quantity DESC";
             ResultSet rs = con.createStatement().executeQuery(sql);
 
@@ -73,31 +68,25 @@ public class ChartForm extends JFrame {
             System.err.println("Chart Data Error: " + e.getMessage());
         }
 
-        // ግራፉን መፍጠር (Bar Chart)
         JFreeChart chart = ChartFactory.createBarChart(
-                null,                   // ርዕስ (ቀድመን ስለጻፍነው null አልነው)
-                "Product Names",        // X-Axis label
-                "Current Quantity",     // Y-Axis label
-                dataset,                // ዳታው
+                null,                   
+                "Product Names",        
+                "Current Quantity",     
+                dataset,               
                 PlotOrientation.VERTICAL, 
-                false,                  // Legend አያስፈልግም
+                false,                  
                 true, 
                 false
         );
 
-        // ⭐ ግራፉን ይበልጥ ፕሮፌሽናል የማድረጊያ ስራ (Styling)
-        chart.setBackgroundPaint(Style.BG_DARK); // የውጭው ዳራ
-        
+       
+        chart.setBackgroundPaint(Style.BG_DARK);       
         CategoryPlot plot = chart.getCategoryPlot();
-        plot.setBackgroundPaint(new Color(30, 30, 50)); // የውስጡ ዳራ
-        plot.setRangeGridlinePaint(Color.GRAY);         // የመስመሮቹ ከለር
-        
-        // የባሮቹን ከለር ወደ ሰማያዊ መቀየር
+        plot.setBackgroundPaint(new Color(30, 30, 50)); 
+        plot.setRangeGridlinePaint(Color.GRAY);         
         BarRenderer renderer = (BarRenderer) plot.getRenderer();
         renderer.setSeriesPaint(0, new Color(36, 198, 220)); 
         renderer.setBarPainter(new org.jfree.chart.renderer.category.StandardBarPainter());
-
-        // የጽሁፍ ከለሮችን ነጭ ማድረግ
         plot.getDomainAxis().setTickLabelPaint(Color.WHITE);
         plot.getDomainAxis().setLabelPaint(Style.ACCENT);
         plot.getRangeAxis().setTickLabelPaint(Color.WHITE);

@@ -23,8 +23,6 @@ public class Dashboard extends JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
-
-        // --- 1. SIDEBAR (የግራ አዝራሮች) ---
         JPanel sidebar = new JPanel();
         sidebar.setPreferredSize(new Dimension(280, 850));
         sidebar.setBackground(Style.SIDEBAR_BG);
@@ -36,12 +34,10 @@ public class Dashboard extends JFrame {
         logo.setBorder(BorderFactory.createEmptyBorder(30, 0, 40, 0));
         sidebar.add(logo);
 
-        // ለሁሉም ተጠቃሚ የሚታዩ አዝራሮች
         sidebar.add(createNavButton("System Dashboard", "/icons/home.png", e -> refreshDashboard()));
         sidebar.add(createNavButton("Inventory List", "/icons/view.png", e -> { new ViewProducts(role, username); dispose(); }));
         sidebar.add(createNavButton("Process Sale", "/icons/add.png", e -> { new SalesForm(role, username); dispose(); }));
 
-        // ⭐ ለአድሚን ብቻ የሚታዩ አዝራሮች (ተጠቃሚ ሲገባ እነዚህ ጭራሽ አይታዩም)
         if (isAdmin) {
             sidebar.add(createNavButton("Add New Stock", "/icons/add.png", e -> { new AddProduct(role, username); dispose(); }));
             sidebar.add(createNavButton("Customer Database", "/icons/customers.png", e -> { new ManageCustomers(role, username); dispose(); }));
@@ -94,8 +90,6 @@ public class Dashboard extends JFrame {
         metric2Lbl = new JLabel("0");
         metric3Lbl = new JLabel("0");
         metric4Lbl = new JLabel("0");
-
-        // ⭐ አድሚን እና ተራ ተጠቃሚ የሚያዩት መረጃ ይለያያል
         if (isAdmin) {
             cardPanel.add(createMetricCard("TODAY'S REVENUE", metric1Lbl, Style.ACCENT));
             cardPanel.add(createMetricCard("TOTAL PRODUCTS", metric2Lbl, new Color(52, 152, 219)));
